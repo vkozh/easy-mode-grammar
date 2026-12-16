@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Разбор на изи</title>
+    <link rel="artifact-thumbnail" href="img/thumb.jpg" />
+    <meta property="og:title" content="Разбор на изи" />
+    <meta
+      property="og:description"
+      content="Игра по грамматике русского языка для 3 класса: члены предложения, состав слова, части речи и разбор предложения."
+    />
+    <meta property="og:image" content="img/thumb.jpg" />
+    <link rel="icon" href="img/stickers/star.webp" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/storage.js"></script>
+    <meta
+      name="claude:search"
+      content="«Разбор на изи» — игра по русскому языку для 3 класса с четырьмя разделами: члены предложения, состав слова, части речи и синтаксический разбор. В каждом разделе сначала правило на карточках, потом задания: подчеркнуть, подписать, выбрать ответ, со звёздами и подсказками. Яркий синий заголовок с весёлым карандашом, крупные слова-кнопки."
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hin">
+        <div>
+          <h1 class="logo"><img src="img/logo.webp" width="960" height="441" alt="Разбор на изи" /></h1>
+          <p class="sub">Игра по грамматике русского языка для&nbsp;3&nbsp;класса</p>
+          <p id="sub" hidden></p>
+        </div>
+        <nav class="tabs">
+          <button class="lv on" id="tabA">
+            <span class="ico"
+              ><svg viewBox="0 0 24 14">
+                <path d="M1 4H23M1 10H23" stroke="#4a4552" stroke-width="2.6" /></svg></span
+            >Члены предложения
+          </button>
+          <button class="lv" id="tabB">
+            <span class="ico"
+              ><svg viewBox="0 0 24 14">
+                <path d="M2 12 Q12 -4 22 12" fill="none" stroke="#4a4552" stroke-width="2.6" /></svg></span
+            >Состав слова
+          </button>
+          <button class="lv" id="tabC"><span class="ico">сущ.</span>Части речи</button>
+          <button class="lv" id="tabD"><span class="ico">!?</span>Разбор предложения</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <p id="loading">Загружаем твой прогресс…</p>
+      <div id="modeA">
+        <section class="rules" id="theory">
+          <h2>Что такое грамматическая основа?</h2>
+          <p style="margin: 0 0 12px">
+            Главные члены предложения — <b>подлежащее</b> и <b>сказуемое</b>. Вместе они —
+            <b>грамматическая основа</b>. Остальные слова — <b>второстепенные члены</b>: они поясняют главные.
+          </p>
+          <div class="ex">
+            <div class="sent" id="exs"></div>
+            <p style="margin: 12px 0 0">
+              Грамматическая основа: <b style="color: var(--acc)">котёнок играет</b>. Остальные слова —
+              второстепенные.
+            </p>
+          </div>
+          <h2>Как найти?</h2>
+          <ol class="steps">
+            <li>
+              Спроси: <b>о ком или о чём</b> говорится? (<b>кто? что?</b>) — это <b>подлежащее</b>. Подчеркни
+              <b>одной чертой</b>.
+            </li>
+            <li>
+              Спроси: <b>что делает</b> подлежащее? — это <b>сказуемое</b>. Подчеркни <b>двумя чертами</b>.
+            </li>
+            <li>
+              От главных слов задай вопросы к остальным словам — найдёшь второстепенные члены.
+              <div class="qx">
+                <p class="qs"><i>Маленький котёнок весело играет с мячиком.</i></p>
+                <div class="qr">
+                  <span class="qm">котёнок</span><span class="qa">→</span><span class="qq">какой?</span
+                  ><span class="qa">→</span><span class="qw">маленький<span class="ln attr"></span></span
+                  ><span class="qt">определение</span>
+                </div>
+                <div class="qr">
+                  <span class="qm">играет</span><span class="qa">→</span><span class="qq">как?</span
+                  ><span class="qa">→</span><span class="qw">весело<span class="ln adv"></span></span
+                  ><span class="qt">обстоятельство</span>
+                </div>
+                <div class="qr">
+                  <span class="qm">играет</span><span class="qa">→</span><span class="qq">с чем?</span
+                  ><span class="qa">→</span><span class="qw">с мячиком<span class="ln obj"></span></span
+                  ><span class="qt">дополнение</span>
+                </div>
+                <p class="qs" style="margin-top: 12px"><i>Утром Маша поливает цветы.</i></p>
+                <div class="qr">
+                  <span class="qm">поливает</span><span class="qa">→</span><span class="qq">когда?</span
+                  ><span class="qa">→</span><span class="qw">утром<span class="ln adv"></span></span
+                  ><span class="qt">обстоятельство</span>
+                </div>
+                <div class="qr">
+                  <span class="qm">поливает</span><span class="qa">→</span><span class="qq">что?</span
+                  ><span class="qa">→</span><span class="qw">цветы<span class="ln obj"></span></span
+                  ><span class="qt">дополнение</span>
+                </div>
+              </div>
+            </li>
+            <li>Предлог (в, на, по) подчёркиваем вместе со словом: <i>в лесу</i>.</li>
+          </ol>
+          <h2>Хитрые случаи ★</h2>
+          <div class="rl">
+            <div class="r main">
+              <b>Подлежащего может не быть</b>
+              <div class="ms" data-s="Тропинки:obj:что?|замело:pred:что сделало?|снегом:obj:чем?"></div>
+              <p>
+                Кто замело? — никто! Основа — только <b>замело</b>. «Тропинки» — дополнение: замело (что?)
+                тропинки.
+              </p>
+            </div>
+            <div class="r">
+              <b>Подлежащее бывает в конце</b>
+              <div class="ms" data-s="Над лесом:adv:где?|поднялось:pred:что сделало?|солнце:subj:что?"></div>
+              <p>Сначала найди сказуемое, потом спроси: поднялось (что?) — солнце.</p>
+            </div>
+            <div class="r">
+              <b>Два «что?» — не путай!</b>
+              <div class="ms" data-s="Ветер:subj:что?|гонит:pred:что делает?|тучи:obj:что?"></div>
+              <p>Кто делает? — ветер (подлежащее). Что гонит? — тучи (дополнение).</p>
+            </div>
+            <div class="r">
+              <b>«Не» — вместе со сказуемым</b>
+              <div class="ms" data-s="Сова:subj:кто?|не спит:pred:что делает?"></div>
+              <p>Двумя чертами подчёркиваем <b>не спит</b>.</p>
+            </div>
+            <div class="r">
+              <b>Главных бывает два</b>
+              <div class="ms" data-s="Мама:subj:кто?|и|папа:subj:кто?|ушли:pred:что сделали?"></div>
+              <p>Два подлежащих.</p>
+              <div
+                class="ms"
+                data-s="Дети:subj:кто?|катались:pred:что делали?|и|смеялись:pred:что делали?"
+              ></div>
+              <p>Два сказуемых. Союз «и» не подчёркиваем.</p>
+            </div>
+            <div class="r">
+              <b>С предлогом — не подлежащее</b>
+              <div class="ms" data-s="К нам:obj:к кому?|пришли:pred:что сделали?|гости:subj:кто?"></div>
+              <p>«К нам» — дополнение. Подлежащее никогда не бывает с предлогом.</p>
+            </div>
+          </div>
+          <h2>Как подчёркивать</h2>
+          <div class="rl" id="rl"></div>
+          <div class="acts">
+            <button class="b go" id="go">Я понял — играть!</button
+            ><button class="b alt go" id="goT">Сразу к хитрым ★</button>
+          </div>
+        </section>
+
+        <div id="game" hidden>
+          <div class="top">
+            <button class="lv on" id="setN">Обычные предложения</button>
+            <button class="lv" id="setT">Хитрые предложения — до 4 ★</button>
+            <span class="score" id="score">0</span>
+          </div>
+          <section class="board" id="board">
+            <div class="prog" id="prog"></div>
+            <div class="bar"><i id="barA"></i></div>
+            <div class="sent" id="sent"></div>
+            <div class="tools" id="tools"></div>
+            <p class="tip">Перетащи карандаш на слово. Чтобы стереть — утащи линию со слова в сторону.</p>
+            <div class="acts">
+              <button class="b" id="check">Проверить</button>
+              <button class="b alt" id="show">Показать ответ</button>
+              <button class="b alt" id="clear">Стереть всё</button>
+              <button class="b" id="next" hidden>Дальше →</button>
+            </div>
+            <div class="msg" id="msg"></div>
+          </section>
+
+          <div class="acts"><button class="b alt" id="back">← Повторить правило</button></div>
+        </div>
+      </div>
+
+      <div id="modeB" hidden>
+        <section class="rules" id="theoryB">
+          <h2>Состав слова</h2>
+          <p style="margin: 0 0 12px">
+            Слово состоит из частей: <b>приставка</b>, <b>корень</b>, <b>суффикс</b>, <b>окончание</b>. Слово
+            без окончания — это <b>основа</b>. Каждую часть отмечаем своим значком.
+          </p>
+          <div class="ex">
+            <div class="mw" id="exB"></div>
+            <p style="margin: 0">
+              пере — приставка, лес — корень, к — суффикс, и — окончание. Основа:
+              <b style="color: var(--acc)">перелеск</b>.
+            </p>
+          </div>
+          <div class="part" id="partEnd">
+            <h2>Окончание</h2>
+            <p>
+              <b>Окончание</b> — изменяемая часть слова. Оно связывает слова в предложении. Обводим его
+              <b>рамкой</b>.
+            </p>
+            <p class="how">Как найти: <b>измени слово</b>. Что поменялось в конце — то и окончание.</p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="mini mx" data-w="берёзка" data-m="end:6:6"></div>
+                <p>берёзк<b>а</b> → берёзк<b>и</b> → берёзк<b>ой</b></p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="лесной" data-m="end:4:5"></div>
+                <p>лесн<b>ой</b> → лесн<b>ая</b> → лесн<b>ое</b></p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="переход" data-m="end:7:7" data-slot="1"></div>
+                <p>
+                  <b>Нулевое окончание:</b> переход → переход<b>а</b> → переход<b>ом</b>. Окончания не слышно
+                  — обводим пустую клеточку.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="part" id="partBase">
+            <h2>Основа</h2>
+            <p><b>Основа</b> — это слово без окончания. Подчёркиваем её снизу <b>скобкой</b>.</p>
+            <p class="how">Как найти: сначала найди окончание. Всё остальное — основа.</p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="mini mx" data-w="берёзка" data-m="base:0:5,end:6:6"></div>
+                <p>основа — <b>берёзк</b></p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="лесной" data-m="base:0:3,end:4:5"></div>
+                <p>основа — <b>лесн</b></p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="переход" data-m="base:0:6,end:7:7" data-slot="1"></div>
+                <p>основа — <b>переход</b>: всё слово, ведь окончание нулевое</p>
+              </div>
+            </div>
+          </div>
+          <div class="part" id="partRoot">
+            <h2>Корень</h2>
+            <p>
+              <b>Корень</b> — главная часть слова, общая часть родственных слов. Отмечаем его <b>дугой</b>.
+            </p>
+            <p class="how">Как найти: подбери <b>родственные слова</b> и найди, что у них общее.</p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="mini mx" data-w="лесной" data-m="root:0:2"></div>
+                <p><b>лес</b> — <b>лес</b>ник — <b>лес</b>ной</p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="подснежник" data-m="root:3:6"></div>
+                <p><b>снег</b> — <b>снеж</b>ок — под<b>снеж</b>ник</p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="домики" data-m="root:0:2"></div>
+                <p><b>дом</b> — <b>дом</b>ашний — <b>дом</b>ики</p>
+              </div>
+            </div>
+          </div>
+          <div class="part" id="partPre">
+            <h2>Приставка</h2>
+            <p>
+              <b>Приставка</b> стоит <b>перед корнем</b>. С её помощью образуются новые слова. Отмечаем её
+              <b>уголком</b>.
+            </p>
+            <p class="how">Как найти: сравни слово с родственным словом <b>без приставки</b>.</p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="mini mx" data-w="переход" data-m="pre:0:3"></div>
+                <p>ход → <b>пере</b>ход</p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="приморский" data-m="pre:0:2"></div>
+                <p>морской → <b>при</b>морский</p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="поездка" data-m="pre:0:1"></div>
+                <p>езда → <b>по</b>ездка</p>
+              </div>
+            </div>
+          </div>
+          <div class="part" id="partSuf">
+            <h2>Суффикс</h2>
+            <p>
+              <b>Суффикс</b> стоит <b>после корня</b>, перед окончанием. С его помощью тоже образуются новые
+              слова. Отмечаем его «<b>домиком</b>».
+            </p>
+            <p class="how">Как найти: найди корень и окончание — <b>между ними</b> суффикс.</p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="mini mx" data-w="домики" data-m="suf:3:4"></div>
+                <p>дом → дом<b>ик</b>и</p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="лётчик" data-m="suf:3:5"></div>
+                <p>лёт → лёт<b>чик</b></p>
+              </div>
+              <div class="pcard">
+                <div class="mini mx" data-w="берёзка" data-m="suf:5:5"></div>
+                <p>берёза → берёз<b>к</b>а</p>
+              </div>
+            </div>
+          </div>
+          <h2>Как разобрать слово?</h2>
+          <ol class="steps">
+            <li>
+              Измени слово и найди <b>окончание</b> — часть, которая меняется. Обведи её рамкой. Если
+              окончания не слышно, оно <b>нулевое</b> — обведи пустую клеточку после слова.
+            </li>
+            <li><b>Основа</b> — это слово без окончания. Подчеркни её снизу скобкой.</li>
+            <li>Подбери родственные слова и найди <b>корень</b> — их общую часть. Отметь дугой.</li>
+            <li><b>Приставка</b> стоит перед корнем. Отметь её уголком.</li>
+            <li><b>Суффикс</b> стоит между корнем и окончанием. Отметь его «домиком».</li>
+          </ol>
+          <div class="paper" id="howBex">
+            <span class="ptag">Пример</span>
+            <div
+              class="mini mx"
+              data-w="подснежник"
+              data-m="pre:0:2,root:3:6,suf:7:9,end:10:10,base:0:9"
+              data-slot="1"
+            ></div>
+            <ol class="hx">
+              <li>подснежник → подснежник<b>и</b>: в начальной форме окончание <b>нулевое</b></li>
+              <li>основа — <b>подснежник</b></li>
+              <li>снег, снежок → корень <b>снеж</b></li>
+              <li>перед корнем — приставка <b>под</b></li>
+              <li>после корня — суффикс <b>ник</b></li>
+            </ol>
+          </div>
+          <h2>Значки</h2>
+          <div class="rl" id="rlB"></div>
+          <button class="b go" id="goB">Я понял — играть!</button>
+        </section>
+        <div id="gameB" hidden>
+          <section class="board">
+            <div class="prog"><span id="progB"></span> · <span id="scoreB"></span></div>
+            <div class="bar"><i id="barB"></i></div>
+            <div class="mw" id="mword"></div>
+            <div class="tools" id="toolsB"></div>
+            <p class="tip">Выбери значок и проведи пальцем или мышкой по буквам. Для одной буквы — просто нажми на неё.</p>
+            <div class="acts">
+              <button class="b" id="checkB">Проверить</button>
+              <button class="b alt" id="showB">Показать ответ</button>
+              <button class="b alt" id="clearB">Стереть всё</button>
+              <button class="b" id="nextB" hidden>Дальше →</button>
+            </div>
+            <div class="msg" id="msgB"></div>
+          </section>
+          <div class="acts"><button class="b alt" id="backB">← Повторить правило</button></div>
+        </div>
+      </div>
+
+      <div id="modeC" hidden>
+        <section class="rules" id="theoryC">
+          <h2>Части речи</h2>
+          <p style="margin: 0 0 12px">
+            Все слова делятся на группы — <b>части речи</b>. Чтобы узнать часть речи,
+            <b>задай к слову вопрос</b>. Над словом пишем сокращение: <b>сущ.</b>, <b>прил.</b>, <b>гл.</b>,
+            <b>мест.</b>, <b>предл.</b>
+          </p>
+          <div class="ex"><div class="sent" id="exC"></div></div>
+          <h2>Как узнать часть речи?</h2>
+          <div class="part" id="posN">
+            <h2>Существительное</h2>
+            <p>
+              <b>Имя существительное</b> обозначает <b>предмет</b>. Отвечает на вопросы <b>кто?</b> или
+              <b>что?</b> Над словом пишем <b>сущ.</b>
+            </p>
+            <p class="how">
+              Как узнать: спроси <b>кто это?</b> или <b>что это?</b> Кто? — живое, что? — неживое.
+            </p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="sent pxs" data-s="мальчик:n|кошка:n|птица:n" data-end=""></div>
+                <p><b>кто?</b> — живые предметы</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="стол:n|снег:n|книга:n" data-end=""></div>
+                <p><b>что?</b> — неживые предметы</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="Рыжая|лиса:n|бежит|по|снегу:n" data-end="."></div>
+                <p>лиса (<b>кто?</b>), по снегу (<b>по чему?</b>)</p>
+              </div>
+            </div>
+          </div>
+          <div class="part" id="posAdj">
+            <h2>Прилагательное</h2>
+            <p>
+              <b>Имя прилагательное</b> обозначает <b>признак предмета</b>: цвет, размер, вкус. Отвечает на
+              вопросы <b>какой? какая? какое? какие?</b> Над словом пишем <b>прил.</b>
+            </p>
+            <p class="how">Как узнать: задай вопрос <b>от существительного</b>: лиса (какая?) рыжая.</p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="sent pxs" data-s="зимний:adj|лес" data-end=""></div>
+                <p>лес (<b>какой?</b>) зимний</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="рыжая:adj|лиса" data-end=""></div>
+                <p>лиса (<b>какая?</b>) рыжая</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="яркие:adj|цветы" data-end=""></div>
+                <p>цветы (<b>какие?</b>) яркие</p>
+              </div>
+            </div>
+          </div>
+          <div class="part" id="posV">
+            <h2>Глагол</h2>
+            <p>
+              <b>Глагол</b> обозначает <b>действие</b> предмета. Отвечает на вопросы
+              <b>что делать? что делает? что сделал?</b> Над словом пишем <b>гл.</b>
+            </p>
+            <p class="how">Как узнать: спроси, <b>что делает</b> предмет.</p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="sent pxs" data-s="кошка|спит:v" data-end=""></div>
+                <p>кошка (<b>что делает?</b>) спит</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="птицы|улетели:v" data-end=""></div>
+                <p>птицы (<b>что сделали?</b>) улетели</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="мы|гуляли:v" data-end=""></div>
+                <p>мы (<b>что делали?</b>) гуляли</p>
+              </div>
+            </div>
+          </div>
+          <div class="part" id="posPr">
+            <h2>Местоимение</h2>
+            <p>
+              <b>Местоимение</b> указывает на предмет, но <b>не называет</b> его:
+              <b>я, ты, он, она, оно, мы, вы, они</b>. Над словом пишем <b>мест.</b>
+            </p>
+            <p class="how">
+              Как узнать: местоимение можно поставить <b>вместо существительного</b>: Маша рисует →
+              <b>Она</b> рисует.
+            </p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="sent pxs" data-s="Она:pr|рисует|цветы" data-end="."></div>
+                <p>Она — это Маша</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="Мы:pr|гуляли|в|лесу" data-end="."></div>
+                <p>Мы — это я и мои друзья</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="Он:pr|читает|книгу" data-end="."></div>
+                <p>Он — это мальчик</p>
+              </div>
+            </div>
+          </div>
+          <div class="part" id="posP">
+            <h2>Предлог</h2>
+            <p>
+              <b>Предлог</b> — маленькое служебное слово: <b>в, на, по, с, над, под, к</b>. Пишется
+              <b>отдельно</b> от других слов. Над словом пишем <b>предл.</b>
+            </p>
+            <p class="how">
+              Как проверить: между предлогом и словом можно вставить другое слово: на (высокой) ветке.
+            </p>
+            <div class="pex">
+              <div class="pcard">
+                <div class="sent pxs" data-s="на:p|ветке" data-end=""></div>
+                <p>на ветке → на <b>высокой</b> ветке</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="по:p|снегу" data-end=""></div>
+                <p>по снегу → по <b>белому</b> снегу</p>
+              </div>
+              <div class="pcard">
+                <div class="sent pxs" data-s="над:p|рекой" data-end=""></div>
+                <p>над рекой → над <b>широкой</b> рекой</p>
+              </div>
+            </div>
+          </div>
+          <div class="rl" id="rlC"></div>
+          <button class="b go" id="goC">Я понял — играть!</button>
+        </section>
+        <div id="gameC" hidden>
+          <section class="board">
+            <div class="prog"><span id="progC"></span> · <span id="scoreC"></span></div>
+            <div class="bar"><i id="barC"></i></div>
+            <div class="sent" id="sentC"></div>
+            <div class="tools" id="toolsC"></div>
+            <p class="tip">Перетащи нужную часть речи на слово — или выбери её и нажми на слово.</p>
+            <div class="acts">
+              <button class="b" id="checkC">Проверить</button>
+              <button class="b alt" id="showC">Показать ответ</button>
+              <button class="b alt" id="clearC">Стереть всё</button>
+              <button class="b" id="nextC" hidden>Дальше →</button>
+            </div>
+            <div class="msg" id="msgC"></div>
+          </section>
+          <div class="acts"><button class="b alt" id="backC">← Повторить правило</button></div>
+        </div>
+      </div>
+      <div id="modeD" hidden>
+        <section class="rules" id="theoryD">
+          <h2>Синтаксический разбор</h2>
+          <p>
+            Разобрать предложение — значит рассказать о нём всё: какое оно, какие в нём члены предложения и
+            части речи. В конце пишем характеристику в скобках.
+          </p>
+          <div class="paper">
+            <span class="ptag">Тетрадь</span>
+            <div class="sent sx" id="exD"></div>
+            <p class="sxr" id="exDr"></p>
+            <div class="combs" id="exDc"></div>
+          </div>
+          <h2>Что входит в разбор?</h2>
+          <p id="pInc">Синтаксический разбор включает шесть частей:</p>
+          <ol class="steps inc" id="incD">
+            <li>
+              <b>Цель высказывания</b> — зачем говорим предложение.<span class="chips"
+                ><span class="chip">повеств.</span><span class="chip">вопр.</span
+                ><span class="chip">побуд.</span></span
+              >
+            </li>
+            <li>
+              <b>Интонация</b> — с каким чувством произносим.<span class="chips"
+                ><span class="chip">воскл.</span><span class="chip">невоскл.</span></span
+              >
+            </li>
+            <li>
+              <b>Члены предложения</b> — подчёркиваем основу и второстепенные члены.<span class="chips"
+                ><span class="s"><span class="ln subj"></span></span
+                ><span class="s"><span class="ln pred"></span></span
+                ><span class="s"><span class="ln attr"></span></span
+                ><span class="s"><span class="ln obj"></span></span
+                ><span class="s"><span class="ln adv"></span></span
+              ></span>
+            </li>
+            <li>
+              <b>Распространённость</b> — есть ли второстепенные члены.<span class="chips"
+                ><span class="chip">распр.</span><span class="chip">нераспр.</span></span
+              >
+            </li>
+            <li>
+              <b>Части речи</b> — подписываем над каждым словом.<span class="chips"
+                ><span class="ab pc-n">сущ.</span><span class="ab pc-adj">прил.</span
+                ><span class="ab pc-v">гл.</span><span class="ab pc-pr">мест.</span
+                ><span class="ab pc-p">предл.</span></span
+              >
+            </li>
+            <li>
+              <b>Словосочетания</b> — от главного слова задаём вопрос к зависимому.<span class="chips"
+                ><span class="chip">белка (какая?) рыжая</span></span
+              >
+            </li>
+          </ol>
+          <p id="pIncEnd">
+            В конце пишем характеристику в скобках:
+            <b class="sxr" style="display: inline">(повеств., невоскл., распр.)</b>
+          </p>
+          <h2>По цели высказывания</h2>
+          <p id="pGoal">
+            Предложения бывают <b>повествовательные</b>, <b>вопросительные</b> и <b>побудительные</b>. Это
+            зависит от того, зачем мы их говорим.
+          </p>
+          <div class="rl" id="goalD">
+            <div class="r">
+              <b>Повествовательное</b>
+              <p>Сообщает о чём-то. В конце — точка или восклицательный знак.</p>
+              <div class="exl">Птицы улетели на юг.</div>
+            </div>
+            <div class="r">
+              <b>Вопросительное</b>
+              <p>Спрашивает. В конце — вопросительный знак.</p>
+              <div class="exl">Ты видел зимний лес?</div>
+            </div>
+            <div class="r">
+              <b>Побудительное</b>
+              <p>
+                Просит, советует или приказывает что-то сделать. В конце — точка или восклицательный знак.
+                Подлежащего часто нет: оно подразумевается (<i>ты</i>, <i>вы</i>).
+              </p>
+              <div class="exl">Принеси мне книгу.</div>
+            </div>
+          </div>
+          <h2>По интонации</h2>
+          <p id="pInt">
+            Предложения бывают <b>восклицательные</b> и <b>невосклицательные</b>. Это зависит от того, с каким
+            чувством мы их произносим.
+          </p>
+          <div class="rl" id="intD">
+            <div class="r">
+              <b>Восклицательное</b>
+              <p>Произносим с сильным чувством. В конце — восклицательный знак.</p>
+              <div class="exl">Наступила зима!</div>
+            </div>
+            <div class="r">
+              <b>Невосклицательное</b>
+              <p>Произносим спокойно. В конце — точка или вопросительный знак.</p>
+              <div class="exl">Ручьи звенят.</div>
+            </div>
+          </div>
+          <h2>Распространённое или нет?</h2>
+          <p id="pRasp">
+            Предложения бывают <b>распространённые</b> и <b>нераспространённые</b>. Это зависит от того, есть
+            ли в них второстепенные члены.
+          </p>
+          <div class="rl" id="raspD">
+            <div class="r">
+              <b>Нераспространённое</b>
+              <p>Есть только главные члены — подлежащее и сказуемое.</p>
+              <div class="sent sx small" id="exR1"></div>
+            </div>
+            <div class="r">
+              <b>Распространённое</b>
+              <p>Есть и второстепенные члены.</p>
+              <div class="sent sx small" id="exR2"></div>
+            </div>
+          </div>
+          <h2>Словосочетания</h2>
+          <p id="pComb">
+            Словосочетание — это два слова, связанные по смыслу. От <b>главного</b> слова задаём вопрос к
+            <b>зависимому</b>. Основа (подлежащее + сказуемое) — <b>не</b> словосочетание.
+          </p>
+          <div class="paper" id="combEx">
+            <span class="ptag">Пример</span>
+            <div class="sent sx small" id="exCb"></div>
+            <div class="combs" id="exCbc"></div>
+          </div>
+          <h2>План разбора</h2>
+          <ol class="steps">
+            <li>Определи, какое предложение <b>по цели высказывания</b>.</li>
+            <li>Определи, какое оно <b>по интонации</b>.</li>
+            <li>Найди и подчеркни <b>основу</b>: подлежащее и сказуемое.</li>
+            <li>От основы задай вопросы и найди <b>второстепенные члены</b>.</li>
+            <li>Реши: <b>распространённое</b> или нет.</li>
+            <li>Подпиши над словами <b>части речи</b>.</li>
+            <li>Выпиши <b>словосочетания</b> с вопросами.</li>
+            <li>Запиши в скобках: <b>(повеств., невоскл., распр.)</b></li>
+          </ol>
+          <button class="b go" id="goD">Я понял — играть!</button>
+        </section>
+        <div id="gameD" hidden>
+          <section class="board">
+            <div class="prog"><span id="progD"></span> · <span id="scoreD"></span></div>
+            <div class="bar"><i id="barD"></i></div>
+            <div class="steprow" id="stepsD"></div>
+            <div class="paper">
+              <span class="ptag">Тетрадь</span>
+              <div class="sent sx" id="sentD"></div>
+              <p class="sxr" id="resD"></p>
+              <div class="combs" id="combD"></div>
+            </div>
+            <h3 class="sq" id="qD"></h3>
+            <div class="tools" id="toolsD"></div>
+            <p class="tip" id="tipD"></p>
+            <div class="acts">
+              <button class="b" id="checkD">Проверить</button>
+              <button class="b alt" id="showD">Показать ответ</button>
+              <button class="b" id="nextD" hidden>Дальше →</button>
+            </div>
+            <div class="msg" id="msgD"></div>
+          </section>
+          <div class="acts"><button class="b alt" id="backD">← Повторить правило</button></div>
+        </div>
+      </div>
+      <footer class="foot">
+        <button class="b alt" id="reset">Начать всё заново</button>
+        <span id="resetQ" hidden
+          >Стереть звёзды и прогресс на этом устройстве? <button class="b" id="resetYes">Да, стереть</button>
+          <button class="b alt" id="resetNo">Нет</button></span
+        >
+        <p class="credit">
+          Created and designed by
+          <a href="https://github.com/vkozh" target="_blank" rel="noopener">vkozh</a> ·
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener"
+            >CC BY-NC-SA 4.0</a
+          >
+          · Another game:
+          <a href="https://vkozh.github.io/captain-coordinates/" target="_blank" rel="noopener"
+            >“Captain Coordinates”</a
+          >
+        </p>
+      </footer>
+    </main>
+
+    <div class="dipl" id="dipl" hidden role="dialog" aria-modal="true" aria-label="Диплом">
+      <div class="dbox">
+        <div class="dframe" id="dframe">
+          <img class="dbg" id="dBg" src="img/diploma.webp" alt="" />
+          <svg class="dtitlesvg" viewBox="0 0 1024 768" aria-hidden="true">
+            <path id="dArc" d="M 300 197 Q 512 143 724 197" fill="none" />
+            <text class="dtitle2">
+              <textPath href="#dArc" startOffset="50%" text-anchor="middle">ДИПЛОМ</textPath>
+            </text>
+          </svg>
+          <img class="dt dbadge" id="dBadge" alt="" />
+          <div class="dt dsm" style="top: 44%">награждается</div>
+          <input
+            class="dt dname"
+            id="dName"
+            maxlength="28"
+            placeholder="впиши своё имя"
+            aria-label="Твоё имя"
+          />
+          <div class="dt dsm" style="top: 60%">за прохождение темы</div>
+          <div class="dt dtopic" id="dTopic"></div>
+          <div class="dt dstars" id="dStars"></div>
+          <div class="dt ddate" id="dDate"></div>
+        </div>
+        <div class="dact">
+          <button class="b" id="dSave">Скачать диплом</button
+          ><button class="b alt" id="dClose">Закрыть</button>
+        </div>
+        <p class="dmsg" id="dMsg"></p>
+      </div>
+    </div>
+    <script src="js/sentence-parts.js"></script>
+    <script src="js/word-parts.js"></script>
+    <script src="js/parts-of-speech.js"></script>
+    <script src="js/sentence-analysis.js"></script>
+    <script src="js/theory-cards.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/diploma.js"></script>
+    <script src="js/reactions.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
