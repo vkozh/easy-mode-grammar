@@ -2616,3 +2616,13 @@ h1.logo img {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* text for screen readers and search engines only */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

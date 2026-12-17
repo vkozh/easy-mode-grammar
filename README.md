@@ -1,4 +1,4 @@
-# Easy Mode Grammar
+# Разбор на изи
 
 A grammar game for 3rd-grade Russian lessons. Each topic opens with short theory cards, then
 a game with hints, stars and a diploma at the end.
@@ -37,6 +37,7 @@ razbor-na-izi/
 │   ├── diploma.webp        diploma frame
 │   └── thumb.jpg           link-preview picture
 ├── fonts/                  .woff2 files (Cyrillic + Latin)
+├── robots.txt, sitemap.xml  for search engines
 ├── tools/bundle.py         builds a single-file version
 └── dist/razbor-na-izi.html single-file version (everything inlined)
 ```
@@ -45,12 +46,12 @@ No build step and no dependencies: open `index.html` in a browser, or serve the 
 
 ## Publishing on GitHub Pages
 
-1. Create a repository, e.g. `razbor-na-izi`, and push this folder to it.
+1. Create a repository, e.g. `easy-mode-grammar`, and push this folder to it.
 2. Repository → **Settings → Pages** → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
-3. The game appears at `https://<user>.github.io/razbor-na-izi/`.
+3. The game appears at `https://<user>.github.io/easy-mode-grammar/`.
 
 For a nice link preview, change `og:image` in `index.html` to the full URL, e.g.
-`https://<user>.github.io/razbor-na-izi/img/thumb.jpg`.
+`https://<user>.github.io/easy-mode-grammar/img/thumb.jpg`.
 
 ## Single-file version
 

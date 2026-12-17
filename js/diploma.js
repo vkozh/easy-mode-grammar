@@ -31,6 +31,9 @@
     }, 50);
   }
   window.DIPLOMA = (k, stars, max, after) => {
+    // count finished topics in GoatCounter (event, no personal data)
+    if (window.goatcounter && window.goatcounter.count)
+      window.goatcounter.count({ path: 'diploma-' + k, title: 'Диплом: ' + ((T[k] || T.A)[0]), event: true });
     const done = ST.get('diplomas') || {};
     done[k] = { stars, max, date: today() };
     ST.set('diplomas', done);
